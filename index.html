@@ -30,13 +30,15 @@
 
   <div class="store-nav">
     <div class="container">
+      <button type="button" class="hamburger" aria-label="選單"><img src="images/header_menu_hamburger.png" alt=""><span class="badge">0</span></button>
       <ul class="menu">
         <li>瀏覽 ▾</li>
         <li>推薦 ▾</li>
         <li>類別 ▾</li>
         <li>硬體 ▾</li>
-        <li>遊戲方式 ▾</li>
-        <li>特殊欄位 ▾</li>
+        <li class="desk">遊戲方式 ▾</li>
+        <li class="desk">特殊欄位 ▾</li>
+        <li class="mob">更多 ▾</li>
       </ul>
       <form class="search">
         <input type="text" placeholder="搜尋商店">
@@ -48,7 +50,7 @@
   <main class="hero">
     <h1>登入</h1>
 
-    <section class="login-box">
+    <section class="login-box" id="loginBox">
       <form class="login-form" id="loginForm" novalidate>
         <label class="label blue" for="username">以帳戶名稱登入</label>
         <input type="text" id="username" autocomplete="username">
@@ -70,8 +72,16 @@
       <aside class="qr-area">
         <div class="label blue">或以 QR 碼登入</div>
         <div class="qr" id="qr"></div>
+        <a href="#" class="qr-hide" id="qrHide">隱藏</a>
         <p class="qr-text">使用 <a href="#">行動應用程式</a>來透過 QR 碼登入</p>
       </aside>
+
+      <div class="qr-promo">
+        <span class="new">新！</span>
+        <p>Steam 行動應用程式使用者可以透過掃描 QR 碼登入。</p>
+        <button type="button" class="show-qr" id="qrShow">顯示 QR 碼</button>
+        <a href="#" class="learn-more">深入了解</a>
+      </div>
     </section>
   </main>
 

@@ -53,3 +53,8 @@ form.addEventListener('input', () => showError(''));
 
 // 示範用連結不跳轉
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// 3. 手機版：顯示 / 隱藏 QR 碼
+const loginBox = document.getElementById('loginBox');
+document.getElementById('qrShow').addEventListener('click', () => loginBox.classList.add('qr-open'));
+document.getElementById('qrHide').addEventListener('click', () => loginBox.classList.remove('qr-open'));

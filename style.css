@@ -204,7 +204,7 @@ h1 {
 .learn-link { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--blue); }
 
 /* ===== 頁尾（flex + grid） ===== */
-.footer { background: var(--bg); padding: 40px 16px 36px; color: #8f98a0; }
+.footer { background: #0e1620; padding: 40px 16px 36px; color: #8f98a0; }
 .footer-inner { display: flex; justify-content: space-between; gap: 40px; width: 980px; max-width: 100%; margin: 0 auto; }
 
 .footer-brand { width: 280px; flex: none; }
@@ -222,23 +222,108 @@ h1 {
 .footer-links a { display: block; margin-bottom: 13px; font-size: 12px; line-height: 20px; }
 .footer-links a:hover { color: #fff; }
 
+/* ===== 桌機：隱藏手機專用元素 ===== */
+.hamburger, .qr-promo, .qr-hide, .menu .mob { display: none; }
+
 /* ===== 手機版 ===== */
 @media (max-width: 1000px) {
-  .menu { display: none; }
-  .search { max-width: 100%; width: 100%; }
-  .container { padding: 0 16px; }
-  h1 { padding-left: 0; }
-  .hero { grid-template-columns: minmax(0, 94%); }
-  .login-box { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 28px 20px; }
+  .header { display: none; }
+
+  /* 上方列（漢堡 + 搜尋）捲動後隱藏，只留下選單列 */
+  .store-nav { top: -60px; height: auto; }
+  .store-nav .container {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 60px 46px;
+    column-gap: 16px;
+    height: auto;
+    padding: 0 22px 0 28px;
+  }
+  .hamburger {
+    position: relative;
+    display: block;
+    align-self: center;
+    width: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .hamburger img { display: block; width: 100%; }
+  .badge {
+    position: absolute;
+    top: 0;
+    right: -4px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: #d6283f;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+  }
+  .search { grid-column: 2; grid-row: 1; align-self: center; width: 100%; max-width: 100%; height: 32px; }
+  .search input { background: #3b434e; border-color: #4a525d; font-size: 14px; }
+  .search button { width: 34px; }
+
+  .menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: center;
+    gap: 20px;
+    margin-left: -12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .menu .desk { display: none; }
+  .menu .mob { display: list-item; }
+
+  /* 主視覺區 */
+  .hero { grid-template-columns: minmax(0, 270px); row-gap: 100px; padding: 50px 0 50px; }
+  h1 { padding-left: 0; text-align: center; font-weight: 600; }
+  .login-box { display: block; padding: 0; background: none; }
   .login-form { width: 100%; }
-  .new-user, .footer-inner { flex-direction: column; gap: 32px; }
+  .login-btn { width: 100%; }
+
+  .qr-area { display: none; width: 100%; padding-top: 0; text-align: center; }
+  .qr-area .qr { margin: 0 auto; border-radius: 12px; }
+  .qr-hide { display: inline-block; margin-top: 12px; font-size: 12px; text-decoration: underline; color: #afafaf; }
+  .qr-text { margin-top: 2px; }
+  .login-box.qr-open .qr-area { display: block; margin-top: 56px; }
+  .login-box.qr-open .qr-promo { display: none; }
+
+  .qr-promo { display: flex; flex-direction: column; align-items: center; margin-top: 56px; text-align: center; }
+  .qr-promo .new { margin-bottom: 14px; font-size: 12px; color: var(--blue); }
+  .qr-promo p { max-width: 190px; font-size: 13px; line-height: 1.5; color: #afafaf; }
+  .show-qr {
+    margin-top: 14px;
+    padding: 11px 17px;
+    border: 0;
+    background: var(--input);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .learn-more { margin-top: 16px; font-size: 12px; text-decoration: underline; color: #afafaf; }
+
+  /* 初次使用 */
+  .new-user { flex-direction: column; gap: 14px; padding: 44px 16px 40px; }
   .new-user-left, .new-user-right { flex-basis: auto; }
+  .new-user-right { max-width: 300px; }
+
+  /* 頁尾：連結在上，品牌在下 */
+  .footer { padding: 40px 42px 44px; }
+  .footer-inner { flex-direction: column; gap: 40px; }
+  .footer-links { order: -1; grid-template-columns: repeat(2, 1fr); gap: 20px 0; }
   .footer-brand { width: 100%; }
-  .footer-links { grid-template-columns: repeat(2, 1fr); }
+  .footer-logos { gap: 32px; }
 }
 
-@media (max-width: 600px) {
-  .brand-row { justify-content: center; }
-  .main-nav { display: none; }
-  .footer-logos { gap: 12px; }
+@media (max-width: 400px) {
+  .menu { gap: 14px; }
 }
