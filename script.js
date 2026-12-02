@@ -1,13 +1,4 @@
-// 1. 背景封面牆：用漸層色塊代替圖片
-const colors = ['#3b2a4a', '#1f3b4d', '#4a2a1f', '#222a45', '#2d3b22', '#3a1f2b', '#40351f'];
-const covers = document.getElementById('bgCovers');
-for (let i = 0; i < 63; i++) {
-  const cover = document.createElement('div');
-  cover.style.background = `linear-gradient(${140 + (i % 5) * 20}deg, ${colors[i % 7]}, ${colors[(i * 3 + 1) % 7]}cc)`;
-  covers.appendChild(cover);
-}
-
-// 2. 裝飾用 QR 圖案（三個定位角 + 隨機方塊，不可掃描）
+// 1. 裝飾用 QR 圖案（三個定位角 + 隨機方塊，不可掃描）
 const N = 29;
 const qr = document.getElementById('qr');
 const local = v => (v < 8 ? v : v >= N - 8 ? v - (N - 8) : -1);
@@ -28,7 +19,7 @@ for (let y = 0; y < N; y++) {
   }
 }
 
-// 3. 登入表單驗證
+// 2. 登入表單驗證
 const form = document.getElementById('loginForm');
 const user = document.getElementById('username');
 const pass = document.getElementById('password');
