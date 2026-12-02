@@ -1,23 +1,18 @@
-// 1. 裝飾用 QR 圖案（三個定位角 + 隨機方塊，不可掃描）
-const N = 29;
-const qr = document.getElementById('qr');
-const local = v => (v < 8 ? v : v >= N - 8 ? v - (N - 8) : -1);
+// 1. QR 碼輪播：每 15 秒換一張
+const qrImages = ['images/qr_tomori.png', 'images/qr_finger.png', 'images/qr_rick.png'];
+const qrImg = document.getElementById('qrImg');
+let qrIndex = 0;
 
-for (let y = 0; y < N; y++) {
-  for (let x = 0; x < N; x++) {
-    const lx = local(x), ly = local(y);
-    const isFinder = lx >= 0 && ly >= 0 && !(x >= N - 8 && y >= N - 8);
-    let dark = Math.random() > 0.5;
-    if (isFinder) {
-      const ring = lx === 0 || lx === 6 || ly === 0 || ly === 6;
-      const core = lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4;
-      dark = lx < 7 && ly < 7 && (ring || core);
-    }
-    const cell = document.createElement('i');
-    if (dark) cell.className = 'on';
-    qr.appendChild(cell);
-  }
-}
+qrImages.forEach(src => { new Image().src = src; });  // 預先載入
+
+setInterval(() => {
+  qrIndex = (qrIndex + 1) % qrImages.length;
+  qrImg.style.opacity = 0;
+  setTimeout(() => {
+    qrImg.src = qrImages[qrIndex];
+    qrImg.style.opacity = 1;
+  }, 200);
+}, 15000);
 
 // 2. 登入表單驗證
 const form = document.getElementById('loginForm');
